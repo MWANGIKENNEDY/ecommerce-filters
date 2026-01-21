@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# URL-Based E-commerce Filters with Pagination & Price Range
 
-## Getting Started
+A learning-focused e-commerce product listing page that demonstrates how to implement search, filters, sorting, price range, and pagination using URL search parameters instead of React state.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js** (App Router)
+- **React + TypeScript**
+- **Tailwind CSS**
+- **shadcn/ui**
+- **Framer Motion**
+- **use-debounce** - Prevents excessive API calls
+
+## 🧠 Why URL-Based State?
+
+Using URL search params:
+- Makes filters shareable
+- Preserves state on refresh
+- Enables browser navigation
+- Matches real e-commerce behavior
+
+**Example:**
+```
+/products?search=phone&category=electronics&minPrice=500&maxPrice=3000&page=2
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🧩 Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Search input** - Find products by name (300ms debounce)
+- **Category filtering** (checkboxes) - Multiple selection
+- **Stock filtering** (radio buttons) - All or in-stock only
+- **Price range slider** - Min/max price filtering (500ms debounce)
+- **Sorting** - Price (asc/desc) and rating
+- **Pagination** - URL-controlled page navigation
+- **Fully URL-driven state** - No useState for filters
+- **Debounced inputs** - Prevents excessive URL updates
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗 Project Structure
 
-## Learn More
+```
+app/
+└── page.tsx
 
-To learn more about Next.js, take a look at the following resources:
+components/
+├── filters.tsx
+├── price-slider.tsx
+├── product-grid.tsx
+├── product-card.tsx
+├── pagination.tsx
+└── dummy-data.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔄 URL Parameters Used
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Param | Description |
+|-------|-------------|
+| `search` | Product name search |
+| `category` | Multiple category filters |
+| `stock` | Stock availability |
+| `sort` | Sorting options |
+| `minPrice` | Minimum price |
+| `maxPrice` | Maximum price |
+| `page` | Current page |
 
-## Deploy on Vercel
+## 🔍 Filtering & Pagination Logic
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```javascript
+// Apply filters first
+// Apply sorting
+// Slice results based on page and page size
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pagination is applied after filtering and sorting.
+
+## 🧪 Debouncing Behavior
+
+- **Search input**: 300ms debounce with loading spinner
+- **Price slider**: 500ms debounce with visual indicator
+- **Other filters**: Immediate URL updates (checkboxes, radio buttons, dropdowns)
+- **Visual feedback**: Loading states show when debouncing is active
+
+## 🚫 What This Project Avoids
+
+- `useState` for filters
+- Backend APIs
+- Databases
+- Global state management
+- Server actions
+
+## 🎓 Learning Outcomes
+
+You will learn:
+- URL-driven UI state
+- Pagination via URL params
+- Price range filtering
+- Real-world e-commerce patterns
+- Clean filter pipelines
+
+## 🚀 Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to see the result.
